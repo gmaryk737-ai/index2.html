@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор автохимии</title>
+
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+input { width: 100%; padding: 10px; margin: 6px 0; box-sizing: border-box; }
+.result { font-weight: bold; margin-top: 10px; }
+</style>
+</head>
+
+<body>
+
+<h2>Калькулятор автохимии</h2>
+
+<label>Продукт</label>
+<input type="text" id="product">
+
+<label>Цена</label>
+<input type="number" id="price">
+
+<label>Объем канистры (л/кг)</label>
+<input type="number" id="volume">
+
+<label>Замес химии (л)</label>
+<input type="number" id="mix">
+
+<label>Объем замеса (л)</label>
+<input type="number" id="mixVolume">
+
+<label>Расход на авто (л)</label>
+<input type="number" id="consumption">
+
+<div class="result">Общий объем раствора: <span id="totalMix">0</span></div>
+<div class="result">Количество машин: <span id="cars">0</span></div>
+<div class="result">Стоимость на авто: <span id="costPerCar">0</span></div>
+
+<script>
+function calc() {
+  let price = parseFloat(document.getElementById('price').value) || 0;
+  let volume = parseFloat(document.getElementById('volume').value) || 0;
+  let mix = parseFloat(document.getElementById('mix').value) || 0;
+  let mixVolume = parseFloat(document.getElementById('mixVolume').value) || 0;
+  let consumption = parseFloat(document.getElementById('consumption').value) || 0;
+
+  let totalMix = (volume > 0 && mix > 0) ? (volume / mix) * mixVolume : 0;
+  let cars = (totalMix > 0 && consumption > 0) ? totalMix / consumption : 0;
+  let costPerCar = (volume > 0 && mixVolume > 0 && mix > 0 && consumption > 0)
+    ? (price * mix * consumption) / (volume * mixVolume)
+    : 0;
+
+  document.getElementById('totalMix').innerText = totalMix.toFixed(2);
+  document.getElementById('cars').innerText = cars.toFixed(2);
+  document.getElementById('costPerCar').innerText = costPerCar.toFixed(2);
+}
+
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", calc));
+
+calc(); // стартовый расчёт
+</script>
+
+</body>
+</html>
